@@ -33,6 +33,20 @@ npm run dev
 
 ---
 
+## Screenshots
+
+### Main Page
+
+![Main](docs/screenshots/main.png)
+
+### Exercise 1
+
+![Exercise 1](docs/screenshots/exercise1.png)
+
+### Exercise 2
+
+![Exercise 2](docs/screenshots/exercise2.png)
+
 ## Mocked HTTP services (API routes)
 
 This project uses internal API routes to meet the “mocked http service” requirement.
@@ -56,6 +70,7 @@ Client-side data fetching lives inside the `Exercise1` / `Exercise2` components.
 Location: `src/components/Range/Range.tsx`
 
 Supports:
+
 - **Drag** interaction via pointer events (`pointerdown/move/up`) with a custom track/handles.
 - **Min/Max never cross** (clamped constraints).
 - **Normal mode**:
@@ -98,6 +113,8 @@ The UI is designed to be usable **without a mouse**:
   - contain fetch + loading/error state and render `<Range />`
 - `src/components/Range/*`
   - slider implementation + labels + handle
+- `src/test/**`
+  - all test files live here (mirrors app structure for readability)
 - `src/services/rangeService.ts`
   - fetch wrappers for the API routes
 - `src/lib/rangeMath.ts`
@@ -112,7 +129,9 @@ The UI is designed to be usable **without a mouse**:
 - `npm run start` – start production server on port `8080`
 - `npm run typecheck` – TypeScript type check
 - `npm run lint` – ESLint (Next core rules + TypeScript + a11y)
-- `npm run test` / `npm run test:watch` – test runner (available once tests are added)
+- `npm run test` – run unit/component tests (Jest + Testing Library)
+- `npm run test:watch` – run tests in watch mode
+- `npm run test:coverage` – run tests with coverage report
 
 ---
 
@@ -122,4 +141,3 @@ The UI is designed to be usable **without a mouse**:
   - `next/core-web-vitals`
   - `@typescript-eslint/recommended`
   - `jsx-a11y/recommended`
-
