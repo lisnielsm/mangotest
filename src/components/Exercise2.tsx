@@ -1,0 +1,60 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+import Range from "@/components/Range/Range";
+import {
+  fetchFixedRange,
+  type FixedRangeResponse,
+} from "@/services/rangeService";
+import BackButton from "./shared/BackButton";
+import styles from "@/components/Range/Range.module.css";
+
+const Exercise2 = () => {
+  const [data, setData] = useState<FixedRangeResponse | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function load() {
+      try {
+        const res = await fetchFixedRange();
+        if (cancelled) return;
+        setData(res);
+      } catch (e) {
+        if (cancelled) return;
+        setError(e instanceof Error ? e.message : "Unknown error");
+      }
+    }
+
+    load();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  return (
+    <main>
+      <header className={styles.header}>
+        <BackButton />
+        <h1 style={{ margin: 0 }}>Exercise 2</h1>
+      </header>
+
+      <p>
+        Select discrete values by dragging the handles or using <kbd>Tab</kbd> +{" "}
+        <kbd>arrow keys</kbd>.
+      </p>
+
+      {error ? (
+        <p role="alert">{error}</p>
+      ) : !data ? (
+        <p>Loading...</p>
+      ) : (
+        <Range mode="fixed" options={data.rangeValues} />
+      )}
+    </main>
+  );
+};
+
+export default Exercise2;
