@@ -1,39 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
 import Range from "@/components/Range/Range";
-import {
-  fetchFixedRange,
-  type FixedRangeResponse,
-} from "@/services/rangeService";
 import BackButton from "./shared/BackButton";
 import styles from "@/components/Range/Range.module.css";
 
-const Exercise2 = () => {
-  const [data, setData] = useState<FixedRangeResponse | null>(null);
-  const [error, setError] = useState<string | null>(null);
+export type Exercise2Data = { rangeValues: number[] };
 
-  useEffect(() => {
-    let cancelled = false;
+type Exercise2Props =
+  | { data: Exercise2Data; error?: never }
+  | { data?: never; error: string };
 
-    async function load() {
-      try {
-        const res = await fetchFixedRange();
-        if (cancelled) return;
-        setData(res);
-      } catch (e) {
-        if (cancelled) return;
-        setError(e instanceof Error ? e.message : "Unknown error");
-      }
-    }
-
-    load();
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
+const Exercise2 = (props: Exercise2Props) => {
   return (
     <main>
       <header className={styles.header}>
@@ -46,12 +23,10 @@ const Exercise2 = () => {
         <kbd>arrow keys</kbd>.
       </p>
 
-      {error ? (
-        <p role="alert">{error}</p>
-      ) : !data ? (
-        <p>Loading...</p>
+      {"error" in props ? (
+        <p role="alert">{props.error}</p>
       ) : (
-        <Range mode="fixed" options={data.rangeValues} />
+        <Range mode="fixed" options={props.data.rangeValues} />
       )}
     </main>
   );

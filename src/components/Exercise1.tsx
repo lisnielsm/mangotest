@@ -1,39 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
 import Range from "@/components/Range/Range";
-import {
-  fetchNormalRange,
-  type NormalRangeResponse,
-} from "@/services/rangeService";
 import BackButton from "@/components/shared/BackButton";
 import styles from "@/components/Range/Range.module.css";
 
-const Exercise1 = () => {
-  const [data, setData] = useState<NormalRangeResponse | null>(null);
-  const [error, setError] = useState<string | null>(null);
+export type Exercise1Data = { min: number; max: number };
 
-  useEffect(() => {
-    let cancelled = false;
+type Exercise1Props =
+  | { data: Exercise1Data; error?: never }
+  | { data?: never; error: string };
 
-    async function load() {
-      try {
-        const res = await fetchNormalRange();
-        if (cancelled) return;
-        setData(res);
-      } catch (e) {
-        if (cancelled) return;
-        setError(e instanceof Error ? e.message : "Unknown error");
-      }
-    }
-
-    load();
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
+const Exercise1 = (props: Exercise1Props) => {
   return (
     <main>
       <header className={styles.header}>
@@ -46,12 +23,10 @@ const Exercise1 = () => {
         <kbd>arrow keys</kbd>.
       </p>
 
-      {error ? (
-        <p role="alert">{error}</p>
-      ) : !data ? (
-        <p>Loading...</p>
+      {"error" in props ? (
+        <p role="alert">{props.error}</p>
       ) : (
-        <Range mode="normal" axisMin={data.min} axisMax={data.max} />
+        <Range mode="normal" axisMin={props.data.min} axisMax={props.data.max} />
       )}
     </main>
   );
